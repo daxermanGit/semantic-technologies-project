@@ -1,0 +1,26 @@
+{
+  "semTech:ExampleDataProperty":
+  {
+      "rdfs:label": "ExampleDataProperty",
+      "rdfs:comment": "This is an exemplary data property.",
+      "domain": ["semTech:ExampleClass"],
+      "range": ["xsd:integer"],
+      "functional": true
+  },
+
+  "semTech:hasStartTime":
+  {
+      "rdfs:label": "has start time",
+      "rdfs:comment": "The start time of a service execution",
+      "domain": ["semTech:ServiceExecution"],
+      "range": ["xsd:dateTime"]
+  },
+
+  "semTech:hasEndTime":
+  {
+      "rdfs:label": "has end time",
+      "rdfs:comment": "The end time of a service execution",
+      "domain": ["semTech:ServiceExecution"],
+      "range": ["xsd:dateTime"]
+  }
+}

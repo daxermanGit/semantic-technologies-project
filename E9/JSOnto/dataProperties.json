@@ -1,0 +1,21 @@
+{
+  "semTech:ExampleDataProperty":
+  {
+      "rdfs:label": "ExampleDataProperty",
+      "rdfs:comment": "This is an exemplary data property.",
+      "domain": ["semTech:ExampleClass"],
+      "range": ["xsd:integer"],
+      "functional": true,
+      "characteristicsComment": "Functional: each example class instance has exactly one example data value."
+  },
+
+  "semTech:hasSquareMeterage":
+  {
+      "rdfs:label": "has square meterage",
+      "rdfs:comment": "The area of a lecture hall in square meters",
+      "domain": ["semTech:LectureHall"],
+      "range": ["xsd:float"],
+      "functional": true,
+      "characteristicsComment": "Functional: each lecture hall has exactly one area measurement in square meters."
+  }
+}

@@ -1,0 +1,40 @@
+Exercise 8 - Reasoning: Failure Mode Detection
+============================================
+
+REASONING APPROACH:
+The ontology uses OWL 2 class expressions with equivalent class axioms to automatically classify service executions based on sensor observations. This enables automatic failure mode detection through logical reasoning.
+
+FAILURE MODE CLASSES:
+
+1. ServiceExecution_VGR-PUT-VGR1-S2-WP_Successful
+   - Equivalent to: ServiceExecution_VGR-PUT-VGR1-S2-WP AND has observation with hasSimpleResult = 1
+   - Detects: Successful transport where LB3 is interrupted (workpiece reached waiting platform)
+   - Logic: If any observation during execution has value 1, execution is successful
+
+2. ServiceExecution_VGR-PUT-VGR1-S2-WP_FailureMode_VGR_Leakage  
+   - Equivalent to: ServiceExecution_VGR-PUT-VGR1-S2-WP AND has observation with pressure < 0.002 bar
+   - Detects: VGR vacuum leakage preventing proper workpiece grip
+   - Logic: If any pressure observation < 0.002 bar, indicates vacuum system failure
+
+3. ServiceExecution_VGR-PUT-VGR1-S2-WP_FailureMode_VGR_Blocked
+   - Equivalent to: ServiceExecution_VGR-PUT-VGR1-S2-WP AND has observation with accX < 0.02 AND accY < 0.02 AND accZ < 0.02
+   - Detects: VGR mechanical blockage preventing movement
+   - Logic: If all acceleration values < 0.02 G, indicates robot is stuck/blocked
+
+REASONING PROCESS:
+1. Import sensor data as SOSA observations linked to service executions
+2. HermiT reasoner evaluates class expressions against observation data
+3. Service executions automatically classified into success/failure categories
+4. Failure modes identified based on specific sensor patterns
+
+BENEFITS:
+- Automatic classification without manual rules
+- Extensible to new failure modes by adding class expressions
+- Leverages standard OWL reasoning capabilities
+- Integrates domain knowledge with sensor data patterns
+
+USAGE:
+1. Load model_failure_modes.owl in Protégé
+2. Run HermiT reasoner
+3. Check inferred class memberships for service executions
+4. Failed executions will be automatically classified by failure type

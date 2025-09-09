@@ -1,0 +1,9 @@
+{
+  "semTech:ExampleAnnotationProperty":
+  {
+    "rdfs:label": "ExampleAnnotationProperty",
+    "rdfs:comment": "This is an exemplary annotation property.",
+    "domain": "semTech:ExampleObjectProperty",
+    "range": "xsd:string"
+  }
+}

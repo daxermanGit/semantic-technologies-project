@@ -1,0 +1,29 @@
+# Compiled files
+*.class
+*.pyc
+__pycache__/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+~*
+
+# Log files
+*.log
+
+# Large binary files (keep Excel files as they're part of requirements)
+# *.xlsx (commented out - these are required for the project)
+
+# Backup files
+*.bak
+*.backup

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema#",
+  "type": "object",
+  "patternProperties": {
+    "^(?! JSOntoVersion$|uriSuffixRegex$|ontologyUri$|baseNamespace$|namespaces$|annotationProperties$|classes$|objectProperties$|dataProperties$|individuals$| \/\/).*$": {
+      "anyOf": [
+        {"$ref": "#/$defs/notnullObjectOrArray"},
+        {"$ref": "#/$defs/notEmptyArray"}
+      ]
+    },
+    "^\/\/.*" : {}
+  },
+  "properties": {
+    "JSOntoVersion": {
+      "type": "string",
+      "examples": ["1.0"]
+    },
+    "uriSuffixRegex": {
+      "type": "string",
+      "examples": ["::\\d+$"]
+    },
+    "ontologyUri": {
+      "type": "string",
+      "examples": ["http:/dfki.de/ontologies/plato"]
+    },
+    "baseNamespace": {
+      "$ref": "#/$defs/namespaces_type",
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "namespaces": {"$ref": "#/$defs/namespaces_type"},
+    "imports": {
+      "type": ["string", "array"],
+      "examples": ["http://www.w3.org/ns/sosa/sosa.rdf",
+        ["http://www.w3.org/ns/sosa/sosa.rdf",
+          "http://www.owl-ontologies.com/mason.owl"]]
+    },
+    "annotationProperties": {
+      "type": ["string", "array"],
+      "examples": ["AnnotationProperties.json",
+        ["AnnotationProperties1.json", "AnnotationProperties2.json"]]
+    },
+    "classes": {
+      "type": ["string", "array"],
+      "examples": ["Classes.json",
+        ["Classes1.json", "Classes2.json"]]
+    },
+    "objectProperties": {
+      "type": ["string", "array"],
+      "examples": ["ObjectProperties.json",
+        ["ObjectProperties1.json", "ObjectProperties2.json"]]
+    },
+    "dataProperties": {
+      "type": ["string", "array"],
+      "examples": ["DataProperties.json",
+        ["DataProperties1.json", "DataProperties2.json"]]
+    },
+    "individuals": {
+      "type": ["string", "array"],
+      "examples": ["Individuals.json",
+        ["Individuals1.json", "Individuals2.json"]]
+    }
+  },
+  "required": [
+    "JSOntoVersion",
+    "ontologyUri",
+    "baseNamespace"
+  ],
+  "additionalProperties": true,
+
+
+  "$defs": {
+    "notnullObjectOrArray": {
+        "type": ["string", "boolean", "number", "integer"]
+      },
+    "notEmptyArray": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "anyOf": [
+          {"$ref": "#/$defs/notnullObjectOrArray"},
+          {"$ref": "#/$defs/notEmptyArray"}
+        ]
+      }
+    },
+    "namespaces_type": {
+      "type": "object",
+      "patternProperties": {
+        "^(?!\/\/).*": {
+          "anyOf": [
+            {"type": "string"}
+          ]
+        },
+        "^\/\/.*" : {}
+      },
+      "additionalProperties": false
+      }
+    }
+}

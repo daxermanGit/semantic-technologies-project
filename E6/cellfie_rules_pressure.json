@@ -1,0 +1,65 @@
+{
+  "worksheets": [
+    {
+      "name": "VGR1_pressure",
+      "rules": [
+        {
+          "rule": "PresObservation",
+          "enabled": true,
+          "comment": "Pressure observations from VGR1",
+          "subject": "http://iot.uni-trier.de/FTOnto#PressureObservation_@ROW@",
+          "predicate": "rdf:type",
+          "object": "sosa:Observation"
+        },
+        {
+          "rule": "PresObservation_Label",
+          "enabled": true,
+          "comment": "Label for pressure observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#PressureObservation_@ROW@",
+          "predicate": "rdfs:label",
+          "object": "@\"PresObservation\"@"
+        },
+        {
+          "rule": "PresObservation_Sensor",
+          "enabled": true,
+          "comment": "Sensor that made the observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#PressureObservation_@ROW@",
+          "predicate": "sosa:madeBySensor",
+          "object": "@\"Sensor\"@"
+        },
+        {
+          "rule": "PresObservation_FeatureOfInterest",
+          "enabled": true,
+          "comment": "Feature of interest for the observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#PressureObservation_@ROW@",
+          "predicate": "sosa:hasFeatureOfInterest",
+          "object": "@\"Measurement Point\"@"
+        },
+        {
+          "rule": "PresObservation_Result",
+          "enabled": true,
+          "comment": "Differential air pressure result",
+          "subject": "http://iot.uni-trier.de/FTOnto#PressureObservation_@ROW@",
+          "predicate": "sosa:hasSimpleResult",
+          "object": "@\"Differential air pressure\"^^xsd:decimal@"
+        },
+        {
+          "rule": "PresObservation_Time",
+          "enabled": true,
+          "comment": "Time of the observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#PressureObservation_@ROW@",
+          "predicate": "sosa:resultTime",
+          "object": "@\"Time\"^^xsd:dateTime@"
+        },
+        {
+          "rule": "PresObservation_Execution",
+          "enabled": true,
+          "comment": "Service execution during which observation was made",
+          "subject": "http://iot.uni-trier.de/FTOnto#PressureObservation_@ROW@",
+          "predicate": "fto:observedDuringExecution",
+          "object": "@\"Service Execution\"@"
+        }
+      ]
+    }
+  ]
+}

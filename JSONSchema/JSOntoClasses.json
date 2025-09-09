@@ -1,0 +1,45 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema#",
+    "type": "object",
+    "patternProperties": {
+        "^(?!\/\/).*": {
+            "type": "object",
+            "patternProperties": {
+                "^(?!equivalent$|disjointWith$|disjointUnion$|subClasses$|\/\/).*$": {
+                    "anyOf": [
+                        {"$ref": "#/$defs/notnullObjectOrArray"},
+                        {"$ref": "#/$defs/notEmptyArray"}
+                    ]
+                },
+                "^\/\/.*" : {}
+            },
+            "additionalProperties": true,
+            "properties": {
+                "equivalent": {"$ref": "#/$defs/uri_type"},
+                "disjointWith": {"$ref": "#/$defs/uri_type"},
+                "disjointUnion": {"$ref": "#/$defs/uri_type"},
+                "subClasses": {"$ref": "#/$defs/uri_type"}
+            }
+        },
+        "^\/\/.*" : {}
+    },
+    "$defs": {
+        "notnullObjectOrArray": {
+            "type": ["string", "boolean", "number", "integer"]
+        },
+        "notEmptyArray": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "anyOf": [
+                    {"$ref": "#/$defs/notnullObjectOrArray"},
+                    {"$ref": "#/$defs/notEmptyArray"}
+                ]
+            }
+        },
+        "uri_type": {
+            "type": ["string", "array"],
+            "items": {"type": "string"}
+        }
+    }
+}

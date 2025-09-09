@@ -1,0 +1,23 @@
+# SPARQL Query to find service executions where Light Barrier 3 is not interrupted (failure cases)
+# This query identifies failed service executions by checking for missing or false LB3 observations
+
+PREFIX fto: <http://iot.uni-trier.de/FTOnto#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?exec ?startTime ?endTime 
+WHERE {
+    # Find service executions of the VGR transport service
+    ?exec rdf:type fto:ServiceExecution_VGR-PUT-VGR1-S2-WP ;
+        fto:executesService fto:Service_VGR_Pick_Up_And_Transport_With_Machine_VGR_1_With_Start_Sink_2_With_End_Waiting_Platform ;
+        fto:hasStartTime ?startTime ;
+        fto:hasEndTime ?endTime .
+    
+    # Filter out executions where Light_Barrier_3 is successfully interrupted (value = 1)
+    FILTER NOT EXISTS {
+        ?obs sosa:madeBySensor fto:Service_HBW_Status_Of_Light_Barrier_With_Machine_HBW_1_With_LB_3 .
+        ?obs sosa:hasSimpleResult 1 .
+        ?obs fto:observedDuringExecution ?exec .
+    }
+}
+ORDER BY ?startTime

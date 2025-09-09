@@ -1,0 +1,81 @@
+{
+  "worksheets": [
+    {
+      "name": "VGR1_BMX055_Acceleration",
+      "rules": [
+        {
+          "rule": "AccObservation",
+          "enabled": true,
+          "comment": "Acceleration observations from VGR1 BMX055",
+          "subject": "http://iot.uni-trier.de/FTOnto#AccelerationObservation_@ROW@",
+          "predicate": "rdf:type",
+          "object": "sosa:Observation"
+        },
+        {
+          "rule": "AccObservation_Label",
+          "enabled": true,
+          "comment": "Label for acceleration observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#AccelerationObservation_@ROW@",
+          "predicate": "rdfs:label",
+          "object": "@\"PresObservation\"@"
+        },
+        {
+          "rule": "AccObservation_Sensor",
+          "enabled": true,
+          "comment": "Sensor that made the observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#AccelerationObservation_@ROW@",
+          "predicate": "sosa:madeBySensor",
+          "object": "@\"Sensor\"@"
+        },
+        {
+          "rule": "AccObservation_FeatureOfInterest",
+          "enabled": true,
+          "comment": "Feature of interest for the observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#AccelerationObservation_@ROW@",
+          "predicate": "sosa:hasFeatureOfInterest",
+          "object": "@\"Measurement Point\"@"
+        },
+        {
+          "rule": "AccObservation_Time",
+          "enabled": true,
+          "comment": "Time of the observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#AccelerationObservation_@ROW@",
+          "predicate": "sosa:resultTime",
+          "object": "@\"Time\"^^xsd:dateTime@"
+        },
+        {
+          "rule": "AccObservation_AccX",
+          "enabled": true,
+          "comment": "X-axis acceleration value",
+          "subject": "http://iot.uni-trier.de/FTOnto#AccelerationObservation_@ROW@",
+          "predicate": "fto:accX",
+          "object": "@\"accX\"^^xsd:decimal@"
+        },
+        {
+          "rule": "AccObservation_AccY",
+          "enabled": true,
+          "comment": "Y-axis acceleration value",
+          "subject": "http://iot.uni-trier.de/FTOnto#AccelerationObservation_@ROW@",
+          "predicate": "fto:accY",
+          "object": "@\"accY\"^^xsd:decimal@"
+        },
+        {
+          "rule": "AccObservation_AccZ",
+          "enabled": true,
+          "comment": "Z-axis acceleration value",
+          "subject": "http://iot.uni-trier.de/FTOnto#AccelerationObservation_@ROW@",
+          "predicate": "fto:accZ",
+          "object": "@\"accZ\"^^xsd:decimal@"
+        },
+        {
+          "rule": "AccObservation_Execution",
+          "enabled": true,
+          "comment": "Service execution during which observation was made",
+          "subject": "http://iot.uni-trier.de/FTOnto#AccelerationObservation_@ROW@",
+          "predicate": "fto:observedDuringExecution",
+          "object": "@\"Service Execution\"@"
+        }
+      ]
+    }
+  ]
+}

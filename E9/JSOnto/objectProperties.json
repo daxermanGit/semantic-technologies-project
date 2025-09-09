@@ -1,0 +1,95 @@
+{
+  "semTech:ExampleObjectProperty":
+  {
+    "rdfs:label": "ExampleObjectProperty",
+    "domain": "semTech:ExampleClass",
+    "range": "semTech:ExampleClass",
+    "inverseOf": "semTech:ExampleObjectProperty2",
+    "functional": true,
+    "inverseFunctional": false,
+    "symmetric": true,
+    "asymmetric": false,
+    "transitive": true,
+    "reflexive": true,
+    "irreflexive": false
+  },
+  "semTech:ExampleObjectProperty2":{
+    "rdfs:label": "ExampleObjectProperty2"
+  },
+
+  "semTech:collaboratesWith":
+  {
+      "rdfs:label": "collaboratesWith",
+      "domain": "semTech:Institution",
+      "range": "semTech:Institution"
+  },
+
+  "semTech:knows":
+  {
+    "rdfs:label": "knows",
+    "domain": "semTech:Person",
+    "range": "semTech:Person"
+  },
+
+  "semTech:fatherOf":
+  {
+    "rdfs:label": "fatherOf",
+    "domain": "semTech:Person",
+    "range": "semTech:Person"
+  },
+
+  "semTech:teaches":
+  {
+    "rdfs:label": "teaches",
+    "domain": "semTech:Teacher",
+    "range": "semTech:Lecture",
+    "functional": false,
+    "inverseFunctional": true,
+    "symmetric": false,
+    "asymmetric": true,
+    "transitive": false,
+    "reflexive": false,
+    "irreflexive": true,
+    "characteristicsComment": "Inverse functional: each lecture has exactly one teacher. Asymmetric and irreflexive: teachers don't teach themselves."
+  },
+
+  "semTech:largerThan":
+  {
+    "rdfs:label": "largerThan",
+    "domain": "semTech:Place",
+    "range": "semTech:Place"
+  },
+
+  "semTech:heldIn":
+  {
+    "rdfs:label": "held in",
+    "rdfs:comment": "Indicates that a lecture is held in a lecture hall",
+    "domain": "semTech:Lecture",
+    "range": "semTech:LectureHall",
+    "functional": true,
+    "inverseFunctional": false,
+    "symmetric": false,
+    "asymmetric": true,
+    "transitive": false,
+    "reflexive": false,
+    "irreflexive": true,
+    "characteristicsComment": "Functional: each lecture is held in exactly one hall. Asymmetric and irreflexive: spatial containment relationship."
+  },
+
+  "semTech:isUsedFor":
+  {
+    "rdfs:label": "is used for",
+    "rdfs:comment": "Indicates that a lecture hall is used for a lecture (inverse of heldIn)",
+    "domain": "semTech:LectureHall",
+    "range": "semTech:Lecture",
+    "inverseOf": "semTech:heldIn",
+    "functional": false,
+    "inverseFunctional": true,
+    "symmetric": false,
+    "asymmetric": true,
+    "transitive": false,
+    "reflexive": false,
+    "irreflexive": true,
+    "characteristicsComment": "Inverse functional: each lecture uses exactly one hall. Inverse of heldIn with same asymmetric properties."
+  }
+}

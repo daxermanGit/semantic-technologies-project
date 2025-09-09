@@ -1,0 +1,54 @@
+{
+  "semTech:ExampleObjectProperty":
+  {
+    "rdfs:label": "ExampleObjectProperty",
+    "domain": "semTech:ExampleClass",
+    "range": "semTech:ExampleClass",
+    "inverseOf": "semTech:ExampleObjectProperty2",
+    "functional": true,
+    "inverseFunctional": false,
+    "symmetric": true,
+    "asymmetric": false,
+    "transitive": true,
+    "reflexive": true,
+    "irreflexive": false
+  },
+  "semTech:ExampleObjectProperty2":{
+    "rdfs:label": "ExampleObjectProperty2"
+  },
+
+  "semTech:collaboratesWith":
+  {
+      "rdfs:label": "collaboratesWith",
+      "domain": "semTech:Institution",
+      "range": "semTech:Institution"
+  },
+
+  "semTech:knows":
+  {
+    "rdfs:label": "knows",
+    "domain": "semTech:Person",
+    "range": "semTech:Person"
+  },
+
+  "semTech:fatherOf":
+  {
+    "rdfs:label": "fatherOf",
+    "domain": "semTech:Person",
+    "range": "semTech:Person"
+  },
+
+  "semTech:teaches":
+  {
+    "rdfs:label": "teaches",
+    "domain": "semTech:Teacher",
+    "range": "semTech:Lecture"
+  },
+
+  "semTech:largerThan":
+  {
+    "rdfs:label": "largerThan",
+    "domain": "semTech:Place",
+    "range": "semTech:Place"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "semTech:ExampleAnnotationProperty":
+  {
+    "rdfs:label": "ExampleAnnotationProperty",
+    "rdfs:comment": "This is an exemplary annotation property.",
+    "domain": "semTech:ExampleObjectProperty",
+    "range": "xsd:string"
+  },
+
+  "semTech:characteristicsComment":
+  {
+    "rdfs:label": "characteristics comment",
+    "rdfs:comment": "Provides explanation of property characteristics like functional, symmetric, transitive, etc.",
+    "range": "xsd:string"
+  }
+}

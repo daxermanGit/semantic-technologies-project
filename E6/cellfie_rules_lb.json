@@ -1,0 +1,65 @@
+{
+  "worksheets": [
+    {
+      "name": "HBW_WaitingPlatform_LB",
+      "rules": [
+        {
+          "rule": "LBObservation",
+          "enabled": true,
+          "comment": "Light barrier observations from HBW Waiting Platform",
+          "subject": "http://iot.uni-trier.de/FTOnto#LightBarrierObservation_@ROW@",
+          "predicate": "rdf:type",
+          "object": "sosa:Observation"
+        },
+        {
+          "rule": "LBObservation_Label",
+          "enabled": true,
+          "comment": "Label for light barrier observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#LightBarrierObservation_@ROW@",
+          "predicate": "rdfs:label",
+          "object": "@\"PresObservation\"@"
+        },
+        {
+          "rule": "LBObservation_Sensor",
+          "enabled": true,
+          "comment": "Sensor that made the observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#LightBarrierObservation_@ROW@",
+          "predicate": "sosa:madeBySensor",
+          "object": "@\"Sensor\"@"
+        },
+        {
+          "rule": "LBObservation_FeatureOfInterest",
+          "enabled": true,
+          "comment": "Feature of interest for the observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#LightBarrierObservation_@ROW@",
+          "predicate": "sosa:hasFeatureOfInterest",
+          "object": "@\"Measurement Point\"@"
+        },
+        {
+          "rule": "LBObservation_Result",
+          "enabled": true,
+          "comment": "Light barrier result (0 or 1)",
+          "subject": "http://iot.uni-trier.de/FTOnto#LightBarrierObservation_@ROW@",
+          "predicate": "sosa:hasSimpleResult",
+          "object": "@\"interrupted\"^^xsd:integer@"
+        },
+        {
+          "rule": "LBObservation_Time",
+          "enabled": true,
+          "comment": "Time of the observation",
+          "subject": "http://iot.uni-trier.de/FTOnto#LightBarrierObservation_@ROW@",
+          "predicate": "sosa:resultTime",
+          "object": "@\"Time\"^^xsd:dateTime@"
+        },
+        {
+          "rule": "LBObservation_Execution",
+          "enabled": true,
+          "comment": "Service execution during which observation was made",
+          "subject": "http://iot.uni-trier.de/FTOnto#LightBarrierObservation_@ROW@",
+          "predicate": "fto:observedDuringExecution",
+          "object": "@\"Service Execution\"@"
+        }
+      ]
+    }
+  ]
+}

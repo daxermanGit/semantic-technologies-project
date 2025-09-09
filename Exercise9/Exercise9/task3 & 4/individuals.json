@@ -1,0 +1,42 @@
+{
+  "semTech:ExampleIndividual":
+  {
+    "class": "semTech:ExampleClass",
+    "rdfs:label": "ExampleIndividual",
+    "dataProperties":
+    {
+      "semTech:ExampleDataProperty": 5
+    },
+    "objectProperties":
+    {
+      "semTech:ExampleObjectProperty": "semTech:ExampleIndividual"
+    }
+  },
+
+  "semTech:RalphBergmann":
+  {
+    "class": "semTech:Teacher",
+    "rdfs:label": "Ralph Bergmann",
+    "objectProperties":
+    {
+      "semTech:teaches": "semTech:SemanticTechnologies"
+    }
+  },
+
+  "semTech:SemanticTechnologies":
+  {
+    "class": "semTech:Lecture",
+    "rdfs:label": "Semantic Technologies"
+  },
+
+  "semTech:ServiceExecution_Example":
+  {
+    "class": "semTech:ServiceExecution",
+    "rdfs:label": "Example Service Execution",
+    "dataProperties":
+    {
+      "semTech:hasStartTime": "2023-11-15T10:00:00",
+      "semTech:hasEndTime": "2023-11-15T10:05:00"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri id="Imports Wizard Entry" name="http://iot.uni-trier.de/StreamDataAnnotationOnto" uri="https://gitlab.rlp.net/iot-lab-uni-trier/ftonto/-/raw/master/StreamDataAnnotationOnto.owl"/>
+    <uri id="Imports Wizard Entry" name="http://www.owl-ontologies.com/mason.owl" uri="https://gitlab.rlp.net/iot-lab-uni-trier/ftonto/-/raw/master/mason.owl"/>
+    <group id="Folder Repository, directory=file:////wi2-file.uni-trier.de/lehre/Vorlesungen/Semantische%20Technologien%20(ehemals%20Informationssysteme)/2022/Portfolio/Aufgabenblatt3/Upload/, recursive=true, Auto-Update=true, version=2" prefer="public" xml:base="">
+        <uri id="Automatically generated entry, Timestamp=1658149061315" name="http://www.semanticweb.org/fopra/ProductionFactory" uri="FTOnto.owl"/>
+    </group>
+</catalog>

@@ -1,0 +1,105 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema#",
+    "type": "object",
+    "patternProperties": {
+        "^(?!\/\/).*": {
+            "type": "object",
+            "patternProperties": {
+                "^(?!class$|dataProperties$|objectProperties$|\/\/).*$": {
+                    "anyOf": [
+                        {"$ref": "#/$defs/notnullObjectOrArray"},
+                        {"$ref": "#/$defs/notEmptyArray"}
+                    ]
+                },
+                "^\/\/.*" : {}
+            },
+            "additionalProperties": true,
+            "properties": {
+                "class": {"$ref": "#/$defs/uri_type"},
+                "dataProperties": {"$ref": "#/$defs/data_properties_type"},
+                "objectProperties": {"$ref": "#/$defs/object_properties_type"}
+            }
+        },
+        "^\/\/.*" : {}
+    },
+    "$defs": {
+        "notnullObjectOrArray": {
+            "type": ["string", "boolean", "number", "integer"]
+        },
+        "notEmptyArray": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "anyOf": [
+                    {"$ref": "#/$defs/notnullObjectOrArray"},
+                    {"$ref": "#/$defs/notEmptyArray"}
+                ]
+            }
+        },
+        "uri_type": {
+            "type": ["string", "array"],
+            "items": {"type": "string"}
+        },
+        "data_properties_type": {
+            "type": "object",
+            "patternProperties": {
+                "^(?!\/\/).*": {
+                    "anyOf": [
+                        {
+                            "type": "object",
+                            "patternProperties": {
+                                "^\/\/.*" : {}
+                            },
+                            "properties": {
+                                "negative": {"type": "boolean"},
+                                "value": {
+                                    "anyOf": [
+                                        {"$ref": "#/$defs/notnullObjectOrArray"},
+                                        {"$ref": "#/$defs/notEmptyArray"}
+                                    ]
+                                },
+                                "datatype": {"type": "string"}
+                            },
+                            "required": ["value"],
+                            "additionalProperties": false
+                        },
+                        {"$ref": "#/$defs/notnullObjectOrArray"},
+                        {"$ref": "#/$defs/notEmptyArray"}
+                    ]
+                },
+                "^\/\/.*" : {}
+            },
+            "additionalProperties": false
+        },
+        "object_properties_type": {
+            "type": "object",
+            "patternProperties": {
+                "^(?!\/\/).*": {
+                    "anyOf": [
+                        {
+                            "type": "object",
+                            "patternProperties": {
+                                "^\/\/.*" : {}
+                            },
+                            "properties": {
+                                "negative": {"type": "boolean"},
+                                "targets": {
+                                    "type": ["string", "array"],
+                                    "items": {"type": "string"}
+                                }
+                            },
+                            "required": ["targets"],
+                            "additionalProperties": false
+                        },
+                        {
+                            "type": ["string", "array"],
+                            "items": {"type": "string"}
+                        }
+                    ]
+                },
+                "^\/\/.*" : {}
+            },
+            "additionalProperties": false
+        }
+    }
+}

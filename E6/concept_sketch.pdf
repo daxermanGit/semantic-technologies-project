@@ -1,0 +1,109 @@
+%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+/Resources <<
+/Font <<
+/F1 5 0 R
+>>
+>>
+>>
+endobj
+
+4 0 obj
+<<
+/Length 1200
+>>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+(Exercise 6 - Concept Sketch: Service Executions and Sensor Data Integration) Tj
+0 -30 Td
+(========================================================================) Tj
+0 -40 Td
+(1. SERVICE EXECUTION MODEL:) Tj
+0 -20 Td
+(   - ServiceExecution class represents individual runs of services) Tj
+0 -15 Td
+(   - Each execution has hasStartTime and hasEndTime properties) Tj
+0 -15 Td
+(   - executesService property links to the actual service definition) Tj
+0 -15 Td
+(   - Five executions created for VGR transport service) Tj
+0 -30 Td
+(2. SOSA INTEGRATION:) Tj
+0 -20 Td
+(   - sosa:Observation class for all sensor measurements) Tj
+0 -15 Td
+(   - sosa:madeBySensor links to sensor individuals) Tj
+0 -15 Td
+(   - sosa:hasFeatureOfInterest identifies measurement points) Tj
+0 -15 Td
+(   - sosa:hasSimpleResult contains measurement values) Tj
+0 -15 Td
+(   - sosa:resultTime timestamps each observation) Tj
+0 -30 Td
+(3. CUSTOM PROPERTIES:) Tj
+0 -20 Td
+(   - fto:observedDuringExecution links observations to executions) Tj
+0 -15 Td
+(   - fto:accX, fto:accY, fto:accZ for acceleration components) Tj
+0 -30 Td
+(4. DATA FLOW:) Tj
+0 -20 Td
+(   Excel Files -> Cellfie Mappings -> SOSA Observations -> Service Executions) Tj
+0 -30 Td
+(5. DATASETS INTEGRATED:) Tj
+0 -20 Td
+(   - VGR1_pressure.xlsx: Differential air pressure measurements) Tj
+0 -15 Td
+(   - VGR1_BMX055_Acceleration.xlsx: 3-axis acceleration data) Tj
+0 -15 Td
+(   - HBW_WaitingPlatform_LB.xlsx: Light barrier interruption status) Tj
+ET
+endstream
+endobj
+
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+
+xref
+0 6
+0000000000 65535 f 
+0000000010 00000 n 
+0000000053 00000 n 
+0000000110 00000 n 
+0000000251 00000 n 
+0000001503 00000 n 
+trailer
+<<
+/Size 6
+/Root 1 0 R
+>>
+startxref
+1571
+%%EOF
